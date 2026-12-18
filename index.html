@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Madrid en Navidad · 20–22 dic</title>
@@ -501,13 +502,12 @@ function card(p,i){
  }
  if(s==='skipped'){const m=meta[p.id];if(m&&m.by)c.appendChild(el('div','by','Descartado por '+m.by+(m.why?' · Motivo: '+m.why:'')))}
  if(asking===p.id&&s==='pending'){
-  const f=el('div','ask');f.appendChild(el('b',null,'¿Quién lo descarta y por qué?'));
+  const f=el('div','ask');f.appendChild(el('b',null,'Descartar: toca quién eres y el motivo (confirma solo Daniel)'));
   const ib=el('div','who');['Christian','Emilia','Hadasa','Daniela','Daniel'].forEach(n=>{const b=el('button',draft.by===n?'sel':null,n);b.onclick=()=>{draft.by=n;render()};ib.appendChild(b)});
-  const iw=el('input');iw.id='ask-why';iw.type='text';iw.placeholder='Motivo (opcional): cansancio, lluvia, no interesa…';iw.maxLength=100;iw.value=draft.why;
-  iw.oninput=()=>{draft.why=iw.value};iw.onfocus=()=>{draft.f='why'};
+  const iw=el('div','who');['Cansancio','Cancelado por papás'].forEach(n=>{const b=el('button',draft.why===n?'sel':null,n);b.onclick=()=>{draft.why=n;render()};iw.appendChild(b)});
   const r=el('div','row');
   const cf=el('button','no','Confirmar descarte');
-  cf.onclick=()=>{const by=draft.by.trim();if(!by){toast('Toca tu nombre');return}try{localStorage.setItem('madridName',by)}catch(e){}asking=null;setStatus(p.id,'skipped',by,draft.why.trim())};
+  cf.onclick=()=>{const by=draft.by.trim();if(!by){toast('Toca tu nombre');return}if(by!=='Daniel'){toast('Solo Daniel puede confirmar el descarte');return}if(!draft.why){toast('Toca el motivo');return}try{localStorage.setItem('madridName',by)}catch(e){}asking=null;setStatus(p.id,'skipped',by,draft.why.trim())};
   const cn=el('button',null,'Cancelar');cn.onclick=()=>{asking=null;render()};
   r.appendChild(cf);r.appendChild(cn);f.appendChild(ib);f.appendChild(iw);f.appendChild(r);c.appendChild(f);
  }
