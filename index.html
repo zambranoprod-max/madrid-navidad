@@ -103,6 +103,7 @@ header p{margin:6px 0 0;opacity:.92;font-size:.95rem}
 .by{font-size:.8rem;color:var(--mute);margin-top:8px}
 .ask{margin-top:10px;padding:10px;border:1px dashed var(--red);border-radius:10px;background:var(--bg)}
 .ask b{display:block;font-size:.86rem;margin-bottom:6px}
+.who{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.who button{font:inherit;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink)}.who button.sel{background:#b3261e;color:#fff;border-color:#b3261e}
 .ask input{font:inherit;width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:8px}
 .ask .row{display:flex;gap:8px;flex-wrap:wrap}
 .pic{flex:none;margin-left:auto;color:var(--gold);opacity:.9}.card.done .pic{color:var(--green)}.card.skipped .pic{color:var(--skip)}
@@ -501,13 +502,12 @@ function card(p,i){
  if(s==='skipped'){const m=meta[p.id];if(m&&m.by)c.appendChild(el('div','by','Descartado por '+m.by+(m.why?' · Motivo: '+m.why:'')))}
  if(asking===p.id&&s==='pending'){
   const f=el('div','ask');f.appendChild(el('b',null,'¿Quién lo descarta y por qué?'));
-  const ib=el('input');ib.id='ask-by';ib.type='text';ib.placeholder='Tu nombre (obligatorio)';ib.maxLength=40;ib.value=draft.by;
-  ib.oninput=()=>{draft.by=ib.value};ib.onfocus=()=>{draft.f='by'};
+  const ib=el('div','who');['Christian','Emilia','Hadasa','Daniela','Daniel'].forEach(n=>{const b=el('button',draft.by===n?'sel':null,n);b.onclick=()=>{draft.by=n;render()};ib.appendChild(b)});
   const iw=el('input');iw.id='ask-why';iw.type='text';iw.placeholder='Motivo (opcional): cansancio, lluvia, no interesa…';iw.maxLength=100;iw.value=draft.why;
   iw.oninput=()=>{draft.why=iw.value};iw.onfocus=()=>{draft.f='why'};
   const r=el('div','row');
   const cf=el('button','no','Confirmar descarte');
-  cf.onclick=()=>{const by=draft.by.trim();if(!by){toast('Escribe quién lo descarta');return}try{localStorage.setItem('madridName',by)}catch(e){}asking=null;setStatus(p.id,'skipped',by,draft.why.trim())};
+  cf.onclick=()=>{const by=draft.by.trim();if(!by){toast('Toca tu nombre');return}try{localStorage.setItem('madridName',by)}catch(e){}asking=null;setStatus(p.id,'skipped',by,draft.why.trim())};
   const cn=el('button',null,'Cancelar');cn.onclick=()=>{asking=null;render()};
   r.appendChild(cf);r.appendChild(cn);f.appendChild(ib);f.appendChild(iw);f.appendChild(r);c.appendChild(f);
  }
