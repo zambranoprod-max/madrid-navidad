@@ -240,12 +240,12 @@ const P=[
  {id:'b9',d:1,t:'15:15',n:'Almuerzo en Relleno (pasta rellena)',x:'Raviolería en el barrio de Salamanca (General Oraá 34). Abre de 12:00 a 16:00, así que llegad antes de las 15:30. Se llega desde el paseo de Recoletos, subiendo hacia el norte. Local pequeño, mejor ir con tiempo o avisar.',la:40.4368,lo:-3.6815,q:'Relleno, Calle General Oraá 34, Madrid'},
  {id:'f3',d:1,t:'Después del encuentro',n:'Con la hija de tío Pepo: otros lugares',x:'Ella os acompaña a otros sitios. Pendiente: decidir cuáles con ella.',fam:1},
  {id:'b6',d:1,t:'17:00',n:'Templo de Debod al atardecer',x:'Templo egipcio con vistas al atardecer. Se llega en metro desde la zona de Relleno. Atardece hacia las 18:00, así que llegad antes para ver la luz.',la:40.4240,lo:-3.7178},
- {id:'b7',d:1,t:'18:30',n:'Plaza de España: muñeco de nieve gigante',x:'Muñeco de nieve de 12 m, el mercadillo La Navideña y pista de hielo.',la:40.4233,lo:-3.7122},
+ {id:'c2',d:1,t:'17:45',n:'Plaza de Oriente y Palacio Real (por fuera)',x:'Paseo por la plaza con las estatuas de los reyes y vista exterior del Palacio Real, a unos 15 minutos a pie de Debod. Por fuera es gratis. Entrar al palacio es de pago, así que no está en el plan.',la:40.4180,lo:-3.7130},
+ {id:'b7',d:1,t:'18:45',n:'Plaza de España: muñeco de nieve gigante',x:'Muñeco de nieve de 12 m, el mercadillo La Navideña y pista de hielo.',la:40.4233,lo:-3.7122},
  {id:'b8',d:1,t:'20:30',n:'Cena en Swiss Butter (Chamberí)',x:'Calle Zurbano 95, junto a Nuevos Ministerios. Se llega en metro desde Plaza de España. Ternera, pollo o salmón con su salsa. Reservad mesa para 6.',la:40.4399,lo:-3.6936,q:'Swiss Butter, Calle de Zurbano 95, Madrid'},
  {id:'c0',d:2,t:'08:30',n:'Check-out en Dobo Homes (límite 12:00)',x:'Dejad el alojamiento (C. Encarnación González, 13) por la mañana y cargad el equipaje en la van. Así no tenéis que volver antes de salir hacia la Batalha.'},
  {id:'c1',d:2,t:'09:00',n:'Sorteo de Navidad en el Teatro Real (opcional)',x:'Entrada gratuita por orden de llegada, puertas desde las 08:00. Solo si queréis vivir el ambiente.',la:40.4183,lo:-3.7108,opt:1},
- {id:'c2',d:2,t:'10:30',n:'Plaza de Oriente y Palacio Real',x:'Paseo por la plaza con las estatuas de los reyes y vista exterior del Palacio Real.',la:40.4180,lo:-3.7130},
- {id:'c3',d:2,t:'11:30',n:'Catedral de la Almudena y Jardines Sabatini',x:'Terminad el paseo por el entorno del Palacio.',la:40.4156,lo:-3.7140},
+ {id:'c3',d:2,t:'10:30',n:'Catedral de la Almudena y Jardines Sabatini',x:'Paseo por el entorno del Palacio Real: la catedral y los jardines, sin entrar al palacio.',la:40.4156,lo:-3.7140},
  {id:'c4',d:2,t:'13:00',n:'Almuerzo en La Cochinita Loca (Plaza de España)',x:'Cocina mexicana cerca de Plaza de España, a un paseo del Palacio Real. Salís hacia casa a las 14:30, así que no alarguéis la sobremesa. Reservad mesa para 6.',la:40.4228,lo:-3.7112,q:'La Cochinita Loca, Calle de Torija 10, Madrid'},
  {id:'c5',d:2,t:'14:30',n:'Salida hacia la Batalha',x:'Unas 6 h 30 de viaje. Paradas cada 2 h.'}
 ];
@@ -298,10 +298,10 @@ const TRAY={
  b9:{f:'b5',m:'Se sube hacia el norte por el paseo de Recoletos y la Castellana. Mejor en metro; abrid la ruta en Google Maps para la combinación exacta.'},
  b5:{f:'b4',m:'Cibeles está al comienzo del paseo de Recoletos: lo normal es ir a pie.'},
  b6:{f:'b9',m:'Metro desde la zona de Relleno hasta Debod. Las estaciones cercanas al templo son Plaza de España (L3/L10), Ventura Rodríguez (L3) y Príncipe Pío. Abrid la ruta en Maps para la combinación.'},
- b7:{f:'b6'},
+ b7:{f:'c2',m:'Desde el Palacio Real a la plaza de España hay un paseo corto; abrid la ruta en Maps.'},
  b8:{f:'b7',m:'Metro: Plaza de España (L10) → Nuevos Ministerios o Gregorio Marañón (L10). Confirmad la estación más cercana en Google Maps.'},
- c2:{f:'c1'},
- c3:{f:'c2'},
+ c2:{f:'b6',m:'Debod y el Palacio Real están cerca: lo normal es ir a pie. Abrid la ruta en Maps para ver el camino.'},
+ c3:{f:'c1'},
  c4:{f:'c3',m:'Metro: Ópera (L2) → Santo Domingo (L2), 1 parada, y unos minutos a pie.'}
 };
 function hav(a,b){const r=Math.PI/180,dl=(b.la-a.la)*r,dn=(b.lo-a.lo)*r;const x=Math.sin(dl/2)**2+Math.cos(a.la*r)*Math.cos(b.la*r)*Math.sin(dn/2)**2;return 12742000*Math.asin(Math.sqrt(x))}
