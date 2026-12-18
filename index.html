@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Madrid en Navidad · 20–22 dic</title>
+<meta name="claude:search" content="Guía compartida de un viaje familiar a Madrid del 20 al 22 de diciembre: itinerario por días con luces de Navidad, mercadillos, plazas y parques, mapa, previsión del tiempo y avisos prácticos.">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+:root{--bg:#faf5ee;--card:#fffdf9;--ink:#2a1d1a;--mute:#7a6a63;--line:#e6d9cb;--red:#b3262b;--gold:#b98515;--green:#2f6b4f;--skip:#9a9089;--map:#f1e8da}
+@media(prefers-color-scheme:dark){:root{--bg:#17110f;--card:#221915;--ink:#f4e9de;--mute:#b3a398;--line:#3a2d27;--red:#e0585c;--gold:#e0b14a;--green:#5fb98c;--skip:#7f746d;--map:#2a211c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:22px 16px 14px;background:linear-gradient(135deg,var(--red),#7d1418);color:#fff7ea;text-align:center}
+header h1{font-size:1.7rem;letter-spacing:.01em}
+header p{margin:6px 0 0;opacity:.92;font-size:.95rem}
+.wrap{max-width:760px;margin:0 auto;padding:0 12px 60px}
+.sync{font-size:.78rem;margin-top:8px;opacity:.9}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#999;margin-right:5px}
+.dot.on{background:#7fe3a8}.dot.off{background:#ffb3a8}
+</style>
+<header>
+<h1>🎄 Madrid en Navidad</h1>
+<p>Domingo 20 – Martes 22 de diciembre · 6 personas · van de 9 plazas</p>
+<div class="sync" id="sync"><span class="dot"></span><span id="synctxt">Conectando…</span></div>
+</header>
+<div class="wrap">
+
+<style>
+.prog{margin:14px 0 4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:8px}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--green));transition:width .4s}
+.prog b{font-family:Georgia,serif}
+.tabs{display:flex;gap:8px;margin:12px 0;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5}
+.tab{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 6px;font:inherit;cursor:pointer;text-align:center;line-height:1.2}
+.tab small{display:block;color:var(--mute);font-size:.75rem}
+.tab[aria-selected=true]{background:var(--red);color:#fff;border-color:var(--red)}
+.tab[aria-selected=true] small{color:#ffe3d6}
+.wx{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:12px;font-size:.92rem}
+.wx .t{font-size:1.5rem;font-family:Georgia,serif;white-space:nowrap}
+.wx small{color:var(--mute);display:block}
+</style>
+<div class="prog"><div><b id="ptxt">0 de 0 lugares hechos</b></div><div class="bar"><i id="pbar"></i></div></div>
+
+<div class="tabs" role="tablist" id="tabs"></div>
+
+
+<style>
+.mapbox{background:var(--map);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:6px}
+.mapnote{font-size:.78rem;color:var(--mute);margin:0 2px 14px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.mapnote a{color:var(--red);font-weight:600}
+.custom-pin{background:transparent;border:0}
+.dress{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:2px 14px;margin-bottom:12px}
+.dress summary{cursor:pointer;padding:10px 0;font-weight:600}
+.dgrp{margin:4px 0 12px}.dgrp h4{margin:0 0 6px;font:600 .85rem system-ui,sans-serif;color:var(--mute)}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+.dt{text-align:center;color:var(--red);font-size:.72rem;line-height:1.2}.dt span{display:block;color:var(--ink);margin-top:3px}
+.dtip{font-size:.85rem;color:var(--mute);margin:0 0 10px}
+.dbl{margin:0 0 8px;padding-left:18px;font-size:.82rem}.dbl li{margin:3px 0}
+.side{position:fixed;top:0;right:0;height:100%;width:min(88vw,340px);background:var(--bg);border-left:1px solid var(--line);box-shadow:-6px 0 20px rgba(0,0,0,.2);transform:translateX(100%);transition:transform .25s;z-index:1000;overflow:auto;padding:14px}
+.side.open{transform:none}
+.sidetab{position:fixed;right:0;top:45%;z-index:900;background:var(--red);color:#fff;border:0;border-radius:12px 0 0 12px;padding:12px 8px;writing-mode:vertical-rl;font:600 .85rem system-ui,sans-serif;cursor:pointer}
+.sideclose{float:right;background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:4px 9px;cursor:pointer;font:inherit}
+#list,[id^=sec-]{scroll-margin-top:70px}
+@media(min-width:1800px){html{font-size:19px}body{font-size:1rem}.wrap{max-width:960px}.side{left:calc(50% + 496px)!important;width:340px!important}.idx{right:calc(50% + 496px)!important;width:300px!important}}
+.idx{position:fixed;top:0;left:0;height:100%;width:min(82vw,300px);background:var(--bg);border-right:1px solid var(--line);box-shadow:6px 0 20px rgba(0,0,0,.2);transform:translateX(-100%);transition:transform .25s;z-index:1000;overflow:auto;padding:14px}
+.idx.open{transform:none}
+.idxtab{position:fixed;left:0;top:45%;z-index:900;background:var(--gold);color:#fff;border:0;border-radius:0 12px 12px 0;padding:12px 8px;writing-mode:vertical-rl;font:600 .85rem system-ui,sans-serif;cursor:pointer}
+.idx h3{font-size:1.05rem;margin:0 0 8px}.idx h4{font:600 .8rem system-ui,sans-serif;color:var(--mute);margin:14px 0 6px;text-transform:uppercase;letter-spacing:.04em}
+.idx nav button,.idxp button{display:block;width:100%;text-align:left;font:inherit;font-size:.9rem;background:transparent;color:var(--ink);border:0;border-radius:8px;padding:7px 8px;cursor:pointer}
+.idx nav button:hover,.idxp button:hover{background:var(--line)}
+.idxp button.dn{color:var(--green)}.idxp button.sk{color:var(--skip);text-decoration:line-through}
+@media(min-width:1400px){.side{transform:none;box-shadow:none;width:280px;top:70px;left:calc(50% + 396px);right:auto;height:auto;max-height:calc(100% - 90px);border:1px solid var(--line);border-radius:14px;background:var(--card)}.idx{transform:none;box-shadow:none;width:240px;top:70px;left:auto;right:calc(50% + 396px);height:auto;max-height:calc(100% - 90px);border:1px solid var(--line);border-radius:14px;background:var(--card)}.sidetab,.sideclose,.idxtab{display:none}}
+</style>
+<div class="mapbox" id="sec-mapa"><div id="map" style="height: 360px; width: 100%; border-radius: 12px; z-index: 1;"></div></div>
+<div class="mapnote"><span>Toca un pin para ver su nombre y hora. Mapa © OpenStreetMap.</span><a id="routelink" href="#" target="_blank" rel="noopener">Ruta del día en Google Maps ↗</a></div>
+
+<style>
+.card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:14px;padding:12px 14px;margin:0 0 10px}
+.card.done{border-left-color:var(--green)}
+.card.skipped{border-left-color:var(--skip);opacity:.62}
+.card.skipped h3{text-decoration:line-through}
+.card.flash{animation:fl 1.2s}
+@keyframes fl{0%{box-shadow:0 0 0 4px var(--gold)}100%{box-shadow:0 0 0 0 transparent}}
+.top{display:flex;gap:10px;align-items:flex-start}
+.num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#fff;font:700 .85rem system-ui;display:grid;place-items:center;margin-top:2px}
+.card.done .num{background:var(--green)}.card.skipped .num{background:var(--skip)}
+.card h3{font-size:1.08rem;line-height:1.25}
+.when{color:var(--mute);font-size:.82rem}
+.card p{margin:6px 0 0;font-size:.93rem}
+.tag{display:inline-block;font-size:.72rem;border:1px solid var(--line);border-radius:20px;padding:1px 8px;color:var(--mute);margin-left:4px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.acts button,.acts a{font:inherit;font-size:.86rem;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:7px 11px;cursor:pointer;text-decoration:none}
+.acts .ok{background:var(--green);border-color:var(--green);color:#fff}
+.acts .no{color:var(--red);border-color:var(--red)}
+.acts a{color:var(--red)}
+.by{font-size:.8rem;color:var(--mute);margin-top:8px}
+.ask{margin-top:10px;padding:10px;border:1px dashed var(--red);border-radius:10px;background:var(--bg)}
+.ask b{display:block;font-size:.86rem;margin-bottom:6px}
+.ask input{font:inherit;width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:8px}
+.ask .row{display:flex;gap:8px;flex-wrap:wrap}
+.pic{flex:none;margin-left:auto;color:var(--gold);opacity:.9}.card.done .pic{color:var(--green)}.card.skipped .pic{color:var(--skip)}
+.add button+button{margin-left:8px;background:var(--gold)}
+.acts .gbtn{margin-left:auto;background:#fff;color:#111;border:1.5px solid #111;font-weight:700;min-width:44px;font-size:1.1rem;line-height:1}
+.guests{margin-top:10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:.88rem}
+.gchips{display:flex;gap:6px;flex-wrap:wrap}
+.gchip{display:inline-flex;align-items:center;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:3px 6px 3px 10px}
+.gchip button{border:0;background:transparent;color:var(--red);cursor:pointer;font:inherit;padding:0 4px}
+.grow{display:flex;gap:8px;margin-top:8px}
+.grow input{flex:1;min-width:0;font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.grow button{font:inherit;background:var(--red);color:#fff;border:0;border-radius:10px;padding:8px 12px;cursor:pointer}
+.tray{margin:-2px 0 10px 16px;padding:8px 12px;border-left:3px dashed var(--gold);background:var(--card);border-radius:0 10px 10px 0;font-size:.82rem;color:var(--mute);line-height:1.4}
+.tray b{color:var(--ink)}.tray a{color:var(--red);font-weight:600;white-space:nowrap}.tray div+div{margin-top:3px}
+.more{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:.9rem}
+.more h4{margin:0 0 4px;font:600 .8rem system-ui,sans-serif;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.more p{margin:0 0 8px}
+.more .lk{display:flex;gap:8px;flex-wrap:wrap}
+.more .lk a{font-size:.86rem;border:1px solid var(--red);color:var(--red);border-radius:10px;padding:6px 10px;text-decoration:none}
+</style>
+<div id="list"></div>
+
+<style>
+.add{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:12px 14px;margin:14px 0}
+.add h3{font-size:1rem;margin-bottom:8px}
+.add input{font:inherit;width:100%;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:8px}
+.add button{font:inherit;background:var(--red);color:#fff;border:0;border-radius:10px;padding:9px 14px;cursor:pointer}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 14px 10px;margin:14px 0}
+.sec h2{font-size:1.15rem;margin:10px 0 6px}
+.sec li{margin:5px 0;font-size:.93rem}
+.sec ul{padding-left:18px;margin:4px 0}
+.sec a{color:var(--red)}
+.foot{font-size:.78rem;color:var(--mute);text-align:center;margin-top:18px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 14px;border-radius:10px;font-size:.88rem;display:none;z-index:2000;max-width:90%}
+</style>
+<div class="add" id="sec-add">
+<h3>➕ Añadir un lugar o plan</h3>
+<input id="xname" type="text" placeholder="Ej.: Chocolatería, tienda, mirador…" maxlength="80">
+<input id="xnote" type="text" placeholder="Nota (opcional)" maxlength="140">
+<button id="xadd" type="button">Añadir a este día</button><button id="xfam" type="button">👪 + Familia</button>
+</div>
+
+<div class="sec" id="sec-avisos">
+<h2>🚐 Avisos prácticos</h2>
+<ul>
+<li><b>Van y centro:</b> el Distrito Centro (zona de Sol, Plaza Mayor, Gran Vía) es zona de bajas emisiones de especial protección. Solo se puede entrar con la furgoneta para aparcar en un parking público adherido al sistema, y los vehículos sin etiqueta DGT no pueden entrar. Comprobad la etiqueta de la van antes de salir y, si queréis ir sobre seguro, dejadla aparcada y moveos en metro o a pie. <a href="https://madrid.es/go/Nlov" target="_blank" rel="noopener">Información oficial ↗</a></li>
+<li><b>Frío:</b> las mínimas rondan los 5 °C y por la noche en las plazas se nota. Abrigo y gorro para el bebé y los mayores.</li>
+<li><b>Luces:</b> se encienden a las 18:00 (domingo a jueves hasta las 00:00, viernes y sábado hasta la 01:00). Hasta el 6 de enero.</li>
+<li><b>Mercado de la Plaza Mayor:</b> abierto hasta el 31 de diciembre, de domingo a jueves de 10:00 a 21:00.</li>
+<li><b>Feria de Artesanía de Recoletos:</b> del 1 al 30 de diciembre, de 11:00 a 21:00.</li>
+<li><b>Sorteo de Navidad (22 dic):</b> entrada gratuita al Teatro Real por orden de llegada, puertas desde las 08:00. Es opcional y puede haber mucha cola.</li>
+<li><b>Alojamiento:</b> check-in a las 16:00 del domingo y check-out a las 12:00 del martes. El domingo podéis llegar antes pero no entrar hasta las 16:00.</li>
+<li><b>Viaje de ida y vuelta:</b> unas 6 h 30 desde la Batalha. Paradas cada 2 h y relevo de conductores.</li>
+</ul>
+</div>
+
+<div class="sec" id="sec-rest">
+<h2>🍽️ Restaurantes</h2>
+<ul>
+<li><b>Domingo 20</b><ul>
+<li><b>Desayuno (11:00):</b> por decidir</li>
+<li><b>Almuerzo (14:30):</b> Manos Chiclayanas (cocina peruana)</li>
+<li><b>Merienda (17:00):</b> churros en el mirador de Gran Vía, El Corte Inglés Callao</li>
+<li><b>Snack (hora por confirmar):</b> Amazonia Açaí (elegid sucursal en Maps)</li>
+<li><b>Cena (21:00):</b> Little Dragon</li>
+</ul></li>
+<li><b>Lunes 21</b><ul>
+<li><b>Desayuno:</b> en casa, con el Chef internacional Christian M.</li>
+<li><b>Almuerzo (14:15):</b> Relleno</li>
+<li><b>Merienda:</b> por decidir</li>
+<li><b>Cena (20:30):</b> Swiss Butter</li>
+</ul></li>
+<li><b>Martes 22</b><ul>
+<li><b>Desayuno:</b> en casa, con el Chef internacional Christian M.</li>
+<li><b>Almuerzo (13:00):</b> La Cochinita Loca</li>
+<li><b>Cena:</b> en ruta o en casa, de vuelta</li>
+</ul></li>
+</ul>
+</div>
+
+<div class="sec" id="sec-fuentes">
+<h2>Fuentes</h2>
+<ul>
+<li><a href="https://diario.madrid.es/blog/2026/11/18/luces-navidad-madrid-2026/" target="_blank" rel="noopener">Ayuntamiento de Madrid: luces de Navidad 2026 ↗</a></li>
+<li><a href="https://www.visitmadrid.es/navidad-madrid-2026-belenes-vivientes-mercados-planes" target="_blank" rel="noopener">Visit Madrid: mercados y planes navideños ↗</a></li>
+<li><a href="https://www.esmadrid.com/agenda-navidad-madrid" target="_blank" rel="noopener">esMadrid: agenda de Navidad ↗</a></li>
+<li><a href="https://www.aemet.es/es/eltiempo/prediccion/municipios/madrid-id28079" target="_blank" rel="noopener">AEMET: tiempo en Madrid, en directo ↗</a></li>
+</ul>
+</div>
+<p class="foot">Horarios y precios consultados el 18 de diciembre. Confirmadlos en el momento, pueden cambiar.</p>
+</div>
+<button class="idxtab" id="idxtab" type="button">☰ Índice</button>
+<aside class="idx" id="idx" aria-label="Índice">
+<button class="sideclose" id="idxclose" type="button" aria-label="Cerrar">✕</button>
+<h3>Índice</h3>
+<nav id="idxnav"></nav>
+<h4>Lugares de este día</h4>
+<div class="idxp" id="idxplaces"></div>
+</aside>
+<button class="sidetab" id="sidetab" type="button">🌡️ Clima y ropa</button>
+<aside class="side" id="side" aria-label="Clima y ropa">
+<button class="sideclose" id="sideclose" type="button" aria-label="Cerrar">✕</button>
+<h3 style="font-size:1.05rem;margin:0 0 8px">Clima y ropa</h3>
+<div class="wx" id="wx"></div>
+<div class="dress" id="dress"><div id="dressbody"></div></div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+const DAYS=[
+ {k:'dia20',label:'Dom 20',sub:'Llegada',date:'2026-12-20',wx:{t:'5° / 11°',c:'Parcialmente nublado',r:'10 % lluvia · rachas 42 km/h'}},
+ {k:'dia21',label:'Lun 21',sub:'Retiro y Cibeles',date:'2026-12-21',wx:{t:'5° / 9°',c:'Llovizna posible',r:'30 % lluvia · llevad paraguas'}},
+ {k:'dia22',label:'Mar 22',sub:'Palacio y vuelta',date:'2026-12-22',wx:{t:'5° / 12°',c:'Nublado',r:'15 % lluvia · rachas 53 km/h'}}
+];
+const P=[
+ {id:'a0',d:0,t:'11:00',n:'Desayuno al llegar a Madrid',x:'El único desayuno fuera de casa. El check-in es a las 16:00, así que este día se empieza por el centro. Restaurante por decidir.'},
+ {id:'a2',d:0,t:'12:15',n:'Mercado de San Miguel',x:'Picoteo ligero de tapas bajo techo, a un paso de la Plaza Mayor. La comida fuerte del día es la del restaurante peruano.',la:40.4154,lo:-3.7089},
+ {id:'a3',d:0,t:'13:15',n:'Plaza Mayor y Mercado de Navidad',x:'Más de 100 casetas rojas con figuras de belén, adornos y bromas. Hoy abre de 10:00 a 21:00.',la:40.4155,lo:-3.7074},
+ {id:'a9',d:0,t:'14:30',n:'Almuerzo tardío en Manos Chiclayanas (cocina peruana)',x:'Pendiente: confirmar la dirección y el horario del domingo, y reservar mesa para 6.'},
+ {id:'a1',d:0,t:'16:00',n:'Check-in en Domo Madrid (a partir de las 16:00)',x:'El alojamiento no abre antes de las 16:00. Hasta entonces, dejad el equipaje en la van o preguntad si pueden guardarlo. Añadiré la dirección cuando me la pases.'},
+ {id:'e1',d:0,t:'17:00',n:'Mirador de Gran Vía y churros (El Corte Inglés Callao)',x:'Subid a la planta 9 de El Corte Inglés de Callao: el mirador sobre la Gran Vía es gratis, y allí está el espacio gastronómico Gourmet Experience, donde podéis tomar los churros con vistas. El sol se pone sobre las 18:00 y las luces se encienden a esa hora, así que es buen momento para verlas desde arriba. Confirmad en el momento si tienen churros ese día y el horario del domingo, porque puede cambiar.',la:40.4202,lo:-3.7055,q:'Gourmet Experience Gran Vía, Plaza del Callao 2, Madrid'},
+ {id:'a4',d:0,t:'17:45',n:'Puerta del Sol: el gran árbol y el belén',x:'El árbol mide 37 m. El belén de la Real Casa de Correos está en la misma plaza.',la:40.4169,lo:-3.7035},
+ {id:'a6',d:0,t:'18:30',n:'Preciados y Callao con las luces encendidas',x:'Las luces se encienden a las 18:00. Paseo a pie entre Sol y Callao.',la:40.4192,lo:-3.7052},
+ {id:'a10',d:0,t:'Hora por confirmar',n:'Snack en Amazonia Açaí',x:'Parada aparte para un snack: bowls de açaí, smoothies, tapiocas y pão de queijo. Tiene varias sucursales: el botón de Maps muestra las más cercanas, elegid la que os quede de camino.',q:'Amazonia Açaí, Madrid'},
+ {id:'a7',d:0,t:'19:30',n:'Gran Vía y los tres ángeles luminosos',x:'Los copos de nieve de la Gran Vía y los ángeles junto al edificio Metrópolis.',la:40.4187,lo:-3.6977},
+ {id:'a8',d:0,t:'21:00',n:'Cena en Little Dragon (dumplings y fideos)',x:'Cocina de Shanghái en la calle de los Reyes, junto a Plaza de España. Abre el domingo de 19:30 a 23:30. Cierra los lunes. Reservad mesa para 6.',la:40.4254,lo:-3.7105,q:'Little Dragon, Calle de los Reyes 11, Madrid'},
+ {id:'b1',d:1,t:'10:00',n:'Parque del Retiro: estanque y Monumento a Alfonso XII',x:'Paseo tranquilo por el parque, con sitio para el carrito.',la:40.4152,lo:-3.6844},
+ {id:'b2',d:1,t:'11:30',n:'Palacio de Cristal',x:'Pabellón de cristal junto a su lago. Mejor foto de la mañana.',la:40.4132,lo:-3.6819},
+ {id:'b3',d:1,t:'12:30',n:'Puerta de Alcalá y su nacimiento luminoso',x:'Monumento a la salida del Retiro, con un nacimiento de unos 10 m en estas fiestas.',la:40.4200,lo:-3.6888},
+ {id:'b4',d:1,t:'13:15',n:'Plaza de Cibeles y CentroCentro',x:'Palacio de Cibeles, el belén del Ayuntamiento y una pista de hielo.',la:40.4190,lo:-3.6931},
+ {id:'b9',d:1,t:'14:15',n:'Almuerzo en Relleno (pasta rellena)',x:'Raviolería en el barrio de Salamanca (General Oraá 34). Abre de 12:00 a 16:00. Se llega en metro desde Cibeles. Local pequeño, mejor ir con tiempo o avisar.',la:40.4368,lo:-3.6815,q:'Relleno, Calle General Oraá 34, Madrid'},
+ {id:'f2',d:1,t:'Hora por confirmar',n:'Encuentro con tío Pepo (familia de Hadasa)',x:'Pendiente: hora y punto de encuentro.',fam:1},
+ {id:'f3',d:1,t:'Después del encuentro',n:'Con la hija de tío Pepo: otros lugares',x:'Ella os acompaña a otros sitios. Pendiente: decidir cuáles con ella.',fam:1},
+ {id:'b5',d:1,t:'15:30',n:'Feria de Artesanía de Recoletos (Colón)',x:'Casetas de artesanía por el paseo, de 11:00 a 21:00.',la:40.4247,lo:-3.6894},
+ {id:'b6',d:1,t:'17:30',n:'Templo de Debod al atardecer',x:'Templo egipcio con vistas al atardecer. Se llega en metro desde Colón con transbordo.',la:40.4240,lo:-3.7178},
+ {id:'b7',d:1,t:'19:00',n:'Plaza de España: muñeco de nieve gigante',x:'Muñeco de nieve de 12 m, el mercadillo La Navideña y pista de hielo.',la:40.4233,lo:-3.7122},
+ {id:'b8',d:1,t:'20:30',n:'Cena en Swiss Butter (Chamberí)',x:'Calle Zurbano 95, junto a Nuevos Ministerios. Se llega en metro desde Plaza de España. Ternera, pollo o salmón con su salsa. Reservad mesa para 6.',la:40.4399,lo:-3.6936,q:'Swiss Butter, Calle de Zurbano 95, Madrid'},
+ {id:'c0',d:2,t:'08:30',n:'Check-out en Domo Madrid (límite 12:00)',x:'Dejad el alojamiento por la mañana y cargad el equipaje en la van. Así no tenéis que volver antes de salir hacia la Batalha.'},
+ {id:'c1',d:2,t:'09:00',n:'Sorteo de Navidad en el Teatro Real (opcional)',x:'Entrada gratuita por orden de llegada, puertas desde las 08:00. Solo si queréis vivir el ambiente.',la:40.4183,lo:-3.7108,opt:1},
+ {id:'c2',d:2,t:'10:30',n:'Plaza de Oriente y Palacio Real',x:'Paseo por la plaza con las estatuas de los reyes y vista exterior del Palacio Real.',la:40.4180,lo:-3.7130},
+ {id:'c3',d:2,t:'11:30',n:'Catedral de la Almudena y Jardines Sabatini',x:'Terminad el paseo por el entorno del Palacio.',la:40.4156,lo:-3.7140},
+ {id:'c4',d:2,t:'13:00',n:'Almuerzo en La Cochinita Loca (Plaza de España)',x:'Cocina mexicana cerca de Plaza de España, a un paseo del Palacio Real. Salís hacia casa a las 14:30, así que no alarguéis la sobremesa. Reservad mesa para 6.',la:40.4228,lo:-3.7112,q:'La Cochinita Loca, Calle de Torija 10, Madrid'},
+ {id:'c5',d:2,t:'14:30',n:'Salida hacia la Batalha',x:'Unas 6 h 30 de viaje. Paradas cada 2 h.'}
+];
+const HIST={
+ a2:['Un mercado de abastos de hierro y cristal inaugurado en 1916. Con el tiempo decayó y se rehabilitó en 2009 como mercado gastronómico, donde se come de pie y de tapa en tapa.','Mercado de San Miguel Madrid'],
+ a3:['Se construyó bajo Felipe III y se inauguró en 1619, con proyecto de Juan Gómez de Mora. Sufrió varios incendios y la actual plaza cerrada es en gran parte obra de Juan de Villanueva tras el incendio de 1790. En el centro está la estatua ecuestre de Felipe III. Aquí se celebra el mercado navideño desde hace generaciones.','Plaza Mayor de Madrid'],
+ a4:['Es el kilómetro cero de las carreteras radiales de España. La Real Casa de Correos, del siglo XVIII, es hoy sede del gobierno de la Comunidad de Madrid, y su reloj marca las campanadas de Nochevieja. Cerca está la estatua del Oso y el Madroño, símbolo de la ciudad.','Puerta del Sol Madrid'],
+ a5:['Una de las chocolaterías más conocidas de la ciudad, abierta desde 1894 junto a la iglesia de San Ginés, en el pasadizo de su mismo nombre. Se sirve el chocolate espeso con churros.','Chocolatería San Ginés Madrid'],
+ a6:['Preciados es una calle peatonal comercial que une Sol con Callao. La plaza del Callao es uno de los puntos más animados de la Gran Vía, y en ella está el edificio Capitol (1933) con su famoso cartel luminoso.','Plaza del Callao Madrid'],
+ a7:['Se abrió a partir de 1910, cuando el rey Alfonso XIII dio el primer golpe de piqueta, y se completó por tramos hasta finales de los años veinte. Fue la primera gran avenida moderna de Madrid. Aquí está el edificio Metrópolis (1911), con su cúpula coronada por una estatua alada.','Gran Vía Madrid'],
+ b1:['Fueron los jardines del Palacio del Buen Retiro, creado en el siglo XVII bajo Felipe IV. Se abrieron al público en el siglo XIX. En el estanque está el Monumento a Alfonso XII, de principios del siglo XX, y se pueden alquilar barcas.','Parque del Retiro Madrid'],
+ b2:['Construido en 1887 por Ricardo Velázquez Bosco para la Exposición de Filipinas. Es una estructura de hierro y cristal frente a un lago, y hoy sirve de sala de exposiciones del Museo Reina Sofía.','Palacio de Cristal Madrid'],
+ b3:['Inaugurada en 1778 por orden de Carlos III y obra de Francesco Sabatini, es anterior a la Puerta de Brandeburgo de Berlín. Sustituyó a una puerta más sencilla que marcaba la entrada a la ciudad desde Alcalá.','Puerta de Alcalá Madrid'],
+ b4:['El Palacio de Cibeles se levantó a principios del siglo XX como sede de Correos y hoy es el Ayuntamiento y CentroCentro. La fuente de Cibeles es del siglo XVIII, con la diosa en un carro tirado por leones, y es lugar de celebraciones del Real Madrid.','Palacio de Cibeles Madrid'],
+ b6:['Es un templo egipcio auténtico del siglo II a. C., regalado por Egipto a España en 1968 en agradecimiento por su ayuda para salvar los templos de Nubia. Se desmontó piedra a piedra y se reconstruyó en Madrid en 1972.','Templo de Debod Madrid'],
+ b7:['Presidida por el monumento a Cervantes con Don Quijote y Sancho Panza. A su alrededor están el Edificio España y la Torre de Madrid, dos rascacielos de mediados del siglo XX.','Plaza de España Madrid'],
+ c1:['El sorteo existe desde 1812, cuando se celebró por primera vez en Cádiz. Lo cantan los niños del colegio de San Ildefonso y hoy se celebra en el Teatro Real.','Lotería de Navidad sorteo Teatro Real'],
+ c2:['El Palacio Real se construyó en el siglo XVIII sobre el antiguo Alcázar, destruido por un incendio en 1734, con Felipe V. La Plaza de Oriente se trazó en el siglo XIX y tiene las estatuas de reyes que iban a decorar el palacio.','Palacio Real de Madrid'],
+ c3:['La catedral se empezó en 1883 y no se consagró hasta 1993, por el papa Juan Pablo II. Los Jardines de Sabatini, del siglo XX, ocupan los terrenos de las antiguas caballerizas del palacio.','Catedral de la Almudena Madrid']
+};
+const HIST2={
+ a2:'Se levantó en la plaza de San Miguel para sustituir a un mercado al aire libre más antiguo. El edificio actual, de hierro y cristal, se inauguró en 1916 y es uno de los pocos mercados de ese estilo que se conservan en Madrid.|Durante décadas fue un mercado de abastos normal y llegó a deteriorarse. En 2009 reabrió, ya rehabilitado, como mercado gastronómico: hoy se pasea entre puestos de tapas, mariscos, croquetas, tortillas o vermut, y se come de pie.|Consejo: a mediodía de un domingo suele estar muy lleno. Con carrito de bebé es más cómodo ir temprano o cuando haya menos gente.',
+ a3:'En la Edad Media, aquí estaba la plaza del Arrabal, un mercado fuera de las murallas. Felipe III encargó la reforma a Juan Gómez de Mora y la plaza se inauguró en 1619.|Ha sido escenario de fiestas reales, proclamaciones, corridas de toros y también de actos de la Inquisición. Sufrió tres grandes incendios (1631, 1672 y 1790). Tras el último, Juan de Villanueva la reconstruyó con la forma cerrada y los soportales que se ven hoy.|En el centro está la estatua ecuestre de Felipe III. El mercado navideño de la plaza es una tradición antigua, con casetas de figuras de belén, adornos y artículos de broma.',
+ a4:'Su nombre viene de una puerta de la antigua muralla medieval, que miraba al este y tenía un sol dibujado. La muralla desapareció, pero el nombre se quedó, y la plaza actual se fue formando en el siglo XIX.|El edificio principal es la Real Casa de Correos, de 1768, obra de Jaime Marquet. Hoy es la sede del gobierno de la Comunidad de Madrid, y su reloj marca las campanadas con las que se despide el año.|Frente a la Casa de Correos, una placa en el suelo marca el kilómetro cero, desde el que se miden las carreteras radiales de España. A pocos metros está la estatua del Oso y el Madroño, el símbolo de la ciudad.',
+ a5:'La chocolatería abrió en 1894, en el pasadizo de San Ginés, junto a la iglesia del mismo nombre, una de las parroquias más antiguas de Madrid. Desde entonces es parada fija para tomar chocolate espeso con churros, sobre todo después del teatro o de madrugada.|Su fama la ha convertido en visita típica: es normal hacer cola, y en Navidad hay aún más gente. Si la espera es larga, hay otras chocolaterías cerca.',
+ a6:'La plaza del Callao se formó a principios del siglo XX con la apertura de la Gran Vía. Su nombre viene de la calle del Callao, que recuerda el combate del Callao, en Perú, en 1866.|Preciados es una calle peatonal comercial que sube de Sol a Callao. Es una de las zonas más concurridas de Madrid y en Navidad se llena de luces y de gente.|En la plaza está el edificio Capitol (1933), con su cartel luminoso, y el cine Callao, de los años veinte.',
+ a7:'Se proyectó para unir la calle de Alcalá con la plaza de España y aliviar el centro, que estaba muy congestionado. Para abrirla se derribaron cientos de edificios. Las obras empezaron en 1910, con el rey Alfonso XIII, y se hicieron en tres tramos hasta finales de los años veinte.|Su arquitectura mezcla estilos de principios del siglo XX. Destacan el edificio Metrópolis (1911), con su cúpula coronada por una estatua alada, y el edificio de Telefónica (1929), uno de los primeros rascacielos de Europa.|Se le llama el Broadway madrileño por sus teatros y cines. En Navidad se llena de luces y adornos.',
+ b1:'Nació como el Palacio y los jardines del Buen Retiro, un lugar de recreo que el conde-duque de Olivares hizo para Felipe IV en el siglo XVII. Tenía teatro, estanques y se celebraban grandes fiestas.|Sufrió graves daños en la Guerra de la Independencia. En 1868 pasó al Ayuntamiento y se abrió a todos los madrileños. Hoy ocupa más de 100 hectáreas.|En el estanque está el Monumento a Alfonso XII, de principios del siglo XX, y se alquilan barcas. Cerca está el Ángel Caído, una escultura del diablo poco habitual en un espacio público.',
+ b2:'Lo construyó Ricardo Velázquez Bosco en 1887 como pabellón de la Exposición de las Islas Filipinas, inspirado en el Crystal Palace de Londres. Es una estructura de hierro y cristal junto a un estanque.|Hoy se usa para exposiciones del Museo Reina Sofía. Por fuera se ve sin pagar, y con la luz de la mañana es una de las mejores fotos del parque.',
+ b3:'Carlos III la mandó construir para sustituir a una puerta más antigua de la muralla, la entrada a Madrid desde el camino de Alcalá. La diseñó Francesco Sabatini y se inauguró en 1778, antes que la Puerta de Brandeburgo de Berlín.|Es de granito y piedra, con cinco huecos: tres arcos y dos puertas más pequeñas, y está decorada con escudos, trofeos y figuras. Hoy está en medio de una glorieta, y en Navidad se ilumina.',
+ b4:'La fuente de Cibeles es del siglo XVIII, de la época de Carlos III, con diseño de Ventura Rodríguez. Representa a la diosa Cibeles en un carro tirado por leones, y con el tiempo se trasladó a su sitio actual.|El Palacio de Comunicaciones se construyó a principios del siglo XX, entre 1907 y 1919, obra de Antonio Palacios y Joaquín Otamendi, como sede de Correos. Hoy alberga el Ayuntamiento y CentroCentro.|La plaza es un cruce de grandes avenidas y el lugar donde los aficionados del Real Madrid celebran sus títulos.',
+ b6:'Es un templo egipcio auténtico, de hace más de 2000 años, dedicado a Amón e Isis y construido en el sur de Egipto, cerca de Asuán. Al levantarse la presa de Asuán, las aguas del Nilo amenazaron los monumentos de Nubia, y la UNESCO lanzó una campaña internacional para salvarlos.|Como agradecimiento por la ayuda de España, en 1968 Egipto le regaló este templo. Se desmontó piedra a piedra, se reconstruyó en Madrid y abrió en 1972 en el parque del Cuartel de la Montaña.|Al atardecer se refleja en el estanque y hay buenas vistas hacia el oeste.',
+ b7:'La plaza se urbanizó a principios del siglo XX, en el solar del antiguo cuartel de San Gil. En el centro está el monumento a Cervantes, empezado en 1915 y terminado en 1957, con Don Quijote y Sancho Panza ante la figura del escritor.|A su alrededor están el Edificio España y la Torre de Madrid, dos rascacielos de mediados del siglo XX. En Navidad se instala aquí el muñeco de nieve gigante y un mercadillo.',
+ c1:'El sorteo de Navidad nació en 1812 en Cádiz, en tiempos de las Cortes, como forma de obtener ingresos para el Estado. Desde entonces se celebra cada 22 de diciembre.|Los números y los premios los cantan los niños del colegio de San Ildefonso, una tradición que se mantiene. Hoy se celebra en el Teatro Real, y la entrada del público es gratuita por orden de llegada.|Es un ambiente muy español: mucha gente con boletos, cámaras de televisión y la ciudad pendiente de los premios.',
+ c2:'En este lugar hubo un alcázar medieval que se convirtió en residencia real y se quemó en la Nochebuena de 1734. Felipe V encargó un nuevo palacio, que proyectaron Juvarra y después Sabatini. Carlos III fue el primer rey que vivió en él, en 1764.|Tiene más de 3000 habitaciones y es uno de los mayores palacios de Europa. Hoy se usa para actos oficiales: los reyes viven en otro lugar.|La Plaza de Oriente se trazó en el siglo XIX, con José Bonaparte y después Isabel II, derribando casas para hacer el espacio frente al palacio. Sus estatuas de reyes iban a coronar el edificio.',
+ c3:'El nombre viene del árabe al-mudayna, «la ciudadela», por la muralla de la Madrid musulmana. Madrid no tuvo catedral hasta mucho después: se proyectó en el siglo XIX y la primera piedra se puso en 1883.|Las obras se interrumpieron por falta de dinero y por la Guerra Civil, y no terminaron hasta 1993, cuando la consagró el papa Juan Pablo II.|Los Jardines de Sabatini, de los años treinta, ocupan el terreno de las antiguas caballerizas reales y llevan el nombre del arquitecto del palacio.'
+};
+const RQ={a9:'Manos Chiclayanas Madrid',a10:'Amazonia Açaí Madrid',a8:'Little Dragón restaurante chino Madrid',b9:'Relleno pasta bar Madrid General Oraá',b8:'Swiss Butter Madrid Zurbano',c4:'La Cochinita Loca Madrid'};
+const TRAY={
+ a3:{f:'a2'},
+ a4:{f:'e1',m:'Metro: Callao (L3) → Sol (L3), 1 parada.'},
+ a6:{f:'a4'},
+ a7:{f:'a6',m:'Metro: Callao (L5) → Gran Vía (L5), 1 parada.'},
+ a8:{f:'a7',m:'Metro: Gran Vía (L5) → Callao (L5/L3) → Plaza de España (L3), con un transbordo. Little Dragon queda a unos minutos a pie de la plaza.'},
+ b2:{f:'b1'},
+ b3:{f:'b2'},
+ b4:{f:'b3'},
+ b9:{f:'b4',m:'Metro desde Banco de España (L2) o Colón (L4). Para la combinación exacta, abrid la ruta en Google Maps.'},
+ b5:{f:'b9',m:'Metro hasta Colón (L4) o Banco de España (L2), a pocos pasos de la feria.'},
+ b6:{f:'b5',m:'Metro: Colón (L4) → Argüelles (L4), directo, y unos 8 min a pie hasta el templo. También sirven Plaza de España (L3/L10) y Ventura Rodríguez (L3).'},
+ b7:{f:'b6'},
+ b8:{f:'b7',m:'Metro: Plaza de España (L10) → Nuevos Ministerios o Gregorio Marañón (L10). Confirmad la estación más cercana en Google Maps.'},
+ c2:{f:'c1'},
+ c3:{f:'c2'},
+ c4:{f:'c3',m:'Metro: Ópera (L2) → Santo Domingo (L2), 1 parada, y unos minutos a pie.'}
+};
+function hav(a,b){const r=Math.PI/180,dl=(b.la-a.la)*r,dn=(b.lo-a.lo)*r;const x=Math.sin(dl/2)**2+Math.cos(a.la*r)*Math.cos(b.la*r)*Math.sin(dn/2)**2;return 12742000*Math.asin(Math.sqrt(x))}
+function trayBox(p){
+ const t=TRAY[p.id];if(!t)return null;
+ const a=P.find(x=>x.id===t.f);if(!a||!a.la||!p.la||a.d!==p.d)return null;
+ const d=hav(a,p),min=Math.max(1,Math.round(d*1.25/75));
+ const o=(p.q?encodeURIComponent(p.q):p.la+','+p.lo),s=(a.q?encodeURIComponent(a.q):a.la+','+a.lo);
+ const b=el('div','tray');
+ const dist=d>=1000?(d/1000).toFixed(1)+' km':Math.round(d/10)*10+' m';
+ const h=el('div');h.appendChild(el('b',null,'Trayecto'));h.appendChild(document.createTextNode(' desde '+a.n.split(':')[0].split(' (')[0]));b.appendChild(h);
+ const base='https://www.google.com/maps/dir/?api=1&origin='+s+'&destination='+o+'&travelmode=';
+ const lk=(txt,mode)=>{const l=el('a',null,txt);l.href=base+mode;l.target='_blank';l.rel='noopener';return l};
+ const w=el('div');w.appendChild(el('b',null,'🚶 Caminando: '));w.appendChild(document.createTextNode('~'+min+' min ('+dist+') '));w.appendChild(lk('Ver ruta ↗','walking'));b.appendChild(w);
+ const m=el('div');m.appendChild(el('b',null,'🚇 Metro: '));m.appendChild(document.createTextNode((t.m||'Está muy cerca; lo normal es ir a pie.')+' '));m.appendChild(lk('Ver ruta ↗','transit'));b.appendChild(m);
+ return b;
+}
+const openSet=new Set();
+let guests={},gOpen=new Set(),status={},meta={},extras=[],day=0,db=null,syncOk=false,asking=null,draft={by:'',why:'',f:'by'};
+try{draft.by=localStorage.getItem('madridName')||''}catch(e){}
+const $=i=>document.getElementById(i);
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2800)}
+function st(id){return status[id]||'pending'}
+function items(d){return P.filter(p=>p.d===d).concat(extras.filter(x=>x.d===d))}
+function maps(p){return 'https://www.google.com/maps/search/?api=1&query='+(p.q?encodeURIComponent(p.q):p.la+','+p.lo)}
+function setSync(on,msg){$('synctxt').textContent=msg;const d=document.querySelector('.dot');d.className='dot '+(on?'on':'off')}
+
+/* Guardado local (fallback cuando la página está fuera de claude.ai) */
+const LS_KEY='madridEstado';
+function saveLocal(){try{localStorage.setItem(LS_KEY,JSON.stringify({status:status,meta:meta,extras:extras,guests:guests}))}catch(e){}}
+function loadLocal(){try{const s=JSON.parse(localStorage.getItem(LS_KEY)||'null');if(s){status=s.status||{};meta=s.meta||{};extras=Array.isArray(s.extras)?s.extras:[];guests=s.guests||{}}}catch(e){}}
+
+function setStatus(id,s,by,why){
+ status[id]=s;meta[id]={by:by||'',why:why||''};render();
+ if(!db){saveLocal();toast('Guardado en este dispositivo (sin conexión compartida)');return}
+ db.doc('places/'+id).set({status:s,by:by||'',why:why||'',at:Date.now()}).catch(()=>{saveLocal();toast('No se pudo guardar en la nube. Guardado solo en este dispositivo')});
+}
+const IC={
+coat:'<path d="M16 8L8 14V40H18V22M32 8L40 14V40H30V22M16 8L24 16L32 8M24 16V40"/>',
+scarf:'<path d="M12 10Q24 20 36 10V18Q24 28 12 18ZM18 24V42H27V26"/>',
+beanie:'<path d="M10 30Q10 12 24 12Q38 12 38 30ZM8 30H40V37H8ZM24 12V8"/><circle cx="24" cy="6" r="2.5"/>',
+umbrella:'<path d="M6 26Q24 0 42 26ZM24 26V38Q24 43 29 43Q33 43 33 39"/>',
+mitten:'<path d="M14 42V22Q14 8 26 8Q36 8 36 20V28L30 30V42Z"/><path d="M14 36H30"/>',
+boots:'<path d="M14 6H26V28L40 32V40H14ZM14 34H40"/>',
+onesie:'<path d="M16 6L8 12L12 20L16 18V32Q24 38 32 32V18L36 20L40 12L32 6Q24 12 16 6ZM20 33V42M28 33V42"/>',
+blanket:'<path d="M8 12H40V36H8ZM8 20H40M8 28H40M14 36V41M22 36V41M30 36V41M38 36V41"/>',
+rain:'<path d="M6 28Q6 10 26 10V28ZM26 28H38L42 12"/><circle cx="13" cy="38" r="4"/><circle cx="33" cy="38" r="4"/><path d="M10 4L8 8M18 3L16 7M26 2L24 6"/>'
+};
+Object.assign(IC,{
+house:'<path d="M6 24L24 8L42 24M10 22V40H38V22M20 40V28H28V40"/>',
+stall:'<path d="M6 18L10 8H38L42 18ZM6 18Q10 24 14 18Q18 24 24 18Q30 24 34 18Q38 24 42 18M10 24V40M38 24V40M6 40H42"/>',
+plaza:'<path d="M6 40H42M8 18H40L24 6ZM12 18V38M20 18V38M28 18V38M36 18V38"/>',
+star:'<path d="M24 5L28 18H42L31 26L35 40L24 31L13 40L17 26L6 18H20Z"/>',
+tree:'<path d="M24 6L10 26H18L8 38H40L30 26H38ZM24 38V44"/>',
+glass:'<path d="M8 40V24Q24 4 40 24V40ZM8 40H40M16 40V28M24 40V16M32 40V28"/>',
+gate:'<path d="M6 40H42M8 14H40V40M14 14V40M34 14V40M14 40V28Q24 20 34 28V40M12 8H36"/>',
+temple:'<path d="M8 40H40M12 40V22H36V40M8 22H40M16 22V12H32V22M20 40V30H28V40"/>',
+church:'<path d="M8 40H40M12 40V24L24 14L36 24V40M24 14V4M20 8H28M20 40V30Q24 26 28 30V40"/>',
+cup:'<path d="M10 16H34V28Q34 38 22 38Q10 38 10 28ZM34 20H40V26H34M12 42H32M18 6Q16 10 18 12M24 6Q22 10 24 12"/>',
+food:'<path d="M14 6V20Q14 24 18 24V42M22 6V20Q22 24 18 24M34 6Q28 12 30 26H34V42"/>',
+ticket:'<path d="M6 14H42V22Q38 24 42 26V34H6V26Q10 24 6 22ZM30 14V34"/>',
+van:'<path d="M4 34V16H30V24H40L44 30V34H4Z"/><circle cx="14" cy="36" r="4"/><circle cx="35" cy="36" r="4"/>',
+people:'<circle cx="16" cy="16" r="6"/><circle cx="34" cy="18" r="5"/><path d="M6 40Q6 26 16 26Q26 26 26 40ZM28 40Q28 30 34 30Q42 30 42 40Z"/>',
+pin:'<path d="M24 44Q10 28 10 18A14 14 0 0 1 38 18Q38 28 24 44Z"/><circle cx="24" cy="18" r="5"/>',
+fountain:'<path d="M24 6V20M18 12Q24 4 30 12M10 24H38Q38 34 24 34Q10 34 10 24ZM24 34V42M14 42H34"/>'
+});
+const TYPE={a0:'cup',a10:'cup',a1:'house',a2:'stall',a3:'stall',a4:'plaza',a5:'cup',e1:'cup',a6:'star',a7:'star',a8:'food',a9:'food',f2:'people',f3:'people',b1:'tree',b2:'glass',b3:'gate',b4:'fountain',b5:'stall',b6:'temple',b7:'plaza',b8:'food',b9:'food',c1:'ticket',c2:'plaza',c3:'church',c4:'food',c5:'van'};
+function icoS(k,s){return '<svg viewBox="0 0 48 48" width="'+s+'" height="'+s+'" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[k]+'</svg>'}
+function ico(k){return '<svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[k]+'</svg>'}
+const DRESS=[
+{ad:[['coat','Abrigo'],['scarf','Bufanda'],['beanie','Gorro'],['mitten','Guantes']],bb:[['onesie','Body de algodón'],['onesie','Pelele o mono abrigado'],['blanket','Saco o manta de carrito'],['beanie','Gorro'],['mitten','Manoplas y calcetines']],tip:'Día casi seco pero con viento por la tarde. Mejor varias capas finas que se quiten al entrar a un sitio cerrado.'},
+{ad:[['coat','Abrigo'],['umbrella','Paraguas'],['boots','Calzado cerrado'],['mitten','Guantes']],bb:[['onesie','Body de algodón'],['onesie','Pelele o mono abrigado'],['blanket','Saco de carrito'],['rain','Cubre lluvia ventilado'],['beanie','Gorro'],['mitten','Manoplas y calcetines']],tip:'El día más frío y húmedo. El atardecer en Debod es ventoso, id bien tapados.'},
+{ad:[['coat','Abrigo cortavientos'],['scarf','Bufanda'],['beanie','Gorro'],['umbrella','Paraguas plegable']],bb:[['onesie','Body de algodón'],['onesie','Pelele o mono abrigado'],['blanket','Saco o manta de carrito'],['beanie','Gorro que no se suelte'],['mitten','Manoplas y calcetines']],tip:'Rachas de hasta 53 km/h: cerrad bien el cuello y no llevéis nada suelto.'}
+];
+function goCard(id){const c=document.getElementById('c-'+id);if(c){c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash')}}
+function closePanels(){$('idx').classList.remove('open');$('side').classList.remove('open')}
+function buildNav(){
+ const n=$('idxnav');
+ [['🗺️ Mapa','sec-mapa'],['📋 Lista del día','list'],['➕ Añadir lugar','sec-add'],['🚐 Avisos prácticos','sec-avisos'],['🍽️ Restaurantes','sec-rest'],['📚 Fuentes','sec-fuentes']].forEach(a=>{
+  const b=el('button',null,a[0]);b.onclick=()=>{const t=document.getElementById(a[1]);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});closePanels()};n.appendChild(b)});
+}
+function drawIdx(list){
+ const b=$('idxplaces');b.textContent='';
+ list.forEach((p,i)=>{const s=st(p.id);const x=el('button',s==='done'?'dn':s==='skipped'?'sk':'',(s==='done'?'✓':String(i+1))+'. '+p.n);x.onclick=()=>{goCard(p.id);closePanels()};b.appendChild(x)});
+}
+const BABY='<div class="dgrp"><h4>Cómo vestir al bebé</h4><ol class="dbl"><li>Primera capa: body de algodón pegado a la piel.</li><li>Segunda capa: pelele o mono abrigado de cuerpo entero.</li><li>Tercera capa, solo en la calle: mono de abrigo o saco de carrito. Quitadla al entrar a un sitio cerrado.</li><li>Gorro, manoplas y calcetines siempre al aire libre. Quitad el gorro dentro.</li></ol><h4>Cuidado</h4><ul class="dbl"><li>Para saber si tiene frío o calor, tocadle la nuca o la espalda, no las manos ni los pies.</li><li>En el coche, sin abrigo grueso bajo el arnés de la silla: ponedle el abrigo o la manta por encima.</li><li>El cubre lluvia debe tener ventilación y no tapar la cara.</li><li>Nada de mantas sueltas cerca de la cara cuando duerma.</li><li>Restaurantes y mercados tienen calefacción: vestidlo por capas para ir quitando.</li></ul></div>';
+function drawDress(){
+ const d=DRESS[day],b=$('dressbody');
+ const grp=(t,a)=>'<div class="dgrp"><h4>'+t+'</h4><div class="dgrid">'+a.map(x=>'<div class="dt">'+ico(x[0])+'<span>'+x[1]+'</span></div>').join('')+'</div></div>';
+ b.innerHTML='<p class="dtip">'+d.tip+'</p>'+grp('Adultos',d.ad)+grp('Bebé (5 meses)',d.bb)+BABY+'<p class="dtip">Son sugerencias generales. Para el bebé, ante cualquier duda, consultad a su pediatra.</p>';
+}
+
+let leafletMap = null;
+let mapLayerGroup = null;
+
+function drawMap(list) {
+  const mapEl = document.getElementById('map');
+  if (!mapEl || typeof L === 'undefined') return;
+
+  if (!leafletMap) {
+    leafletMap = L.map('map').setView([40.4168, -3.7038], 14);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap'
+    }).addTo(leafletMap);
+    mapLayerGroup = L.layerGroup().addTo(leafletMap);
+  }
+
+  mapLayerGroup.clearLayers();
+  const coords = [];
+  let num = 0;
+
+  list.forEach((p) => {
+    num++;
+    if (p.la && p.lo) {
+      const latlng = [p.la, p.lo];
+      coords.push(latlng);
+
+      const icon = L.divIcon({
+        className: 'custom-pin',
+        html: `<div style="background:#c8102e;color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:12px;border:2px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,0.4);">${num}</div>`,
+        iconSize: [26, 26],
+        iconAnchor: [13, 13]
+      });
+
+      L.marker(latlng, { icon })
+        .bindPopup(`<strong>${num}. ${p.n}</strong><br><small>${p.t || ''}</small>`)
+        .addTo(mapLayerGroup);
+    }
+  });
+
+  if (coords.length > 1) {
+    L.polyline(coords, { color: '#c8102e', weight: 3, opacity: 0.7, dashArray: '6, 6' }).addTo(mapLayerGroup);
+  }
+
+  if (coords.length > 0) {
+    leafletMap.fitBounds(L.latLngBounds(coords), { padding: [30, 30], maxZoom: 15 });
+  }
+
+  /* Enlace "Ruta del día en Google Maps" */
+  const r = list.filter(p => p.la && p.lo && st(p.id) !== 'skipped').map(p => p.la + ',' + p.lo);
+  const rl = document.getElementById('routelink');
+  if (rl) rl.href = r.length > 1 ? 'https://www.google.com/maps/dir/?api=1&travelmode=walking&origin=' + r[0] + '&destination=' + r[r.length - 1] + (r.length > 2 ? '&waypoints=' + r.slice(1, -1).join('%7C') : '') : '#';
+}
+
+function persistGuests(id){
+ if(!db){saveLocal();return}
+ db.doc('guests/'+id).set({list:guests[id]||[],at:Date.now()}).catch(()=>{saveLocal();toast('Guardado solo en este dispositivo')});
+}
+function addGuest(id,name){
+ name=String(name||'').trim().slice(0,40);
+ if(!name){toast('Escribe el nombre del invitado');return}
+ guests[id]=(guests[id]||[]).concat(name);persistGuests(id);render();
+ const i=document.getElementById('g-'+id);if(i)i.focus();
+}
+function delGuest(id,k){
+ guests[id]=(guests[id]||[]).filter((_,j)=>j!==k);persistGuests(id);render();
+}
+function card(p,i){
+ const s=st(p.id),c=el('div','card '+(s==='done'?'done':s==='skipped'?'skipped':''));c.id='c-'+p.id;
+ const top=el('div','top');top.appendChild(el('div','num',s==='done'?'✓':String(i+1)));
+ const b=el('div');const h=el('h3',null,p.n);if(p.opt)h.appendChild(el('span','tag','opcional'));if(p.fam)h.appendChild(el('span','tag','en familia'));if(p.extra)h.appendChild(el('span','tag','añadido'));
+ b.appendChild(h);if(p.t)b.appendChild(el('div','when',p.t));
+ if(p.x)b.appendChild(el('p',null,p.x));
+ top.appendChild(b);
+ const pc=el('div','pic');pc.innerHTML=icoS(p.fam?'people':(TYPE[p.id]||'pin'),34);top.appendChild(pc);c.appendChild(top);
+ const a=el('div','acts');
+ if(s==='pending'){
+  const ok=el('button','ok','✓ Ya fuimos');ok.onclick=()=>setStatus(p.id,'done');a.appendChild(ok);
+  const no=el('button','no','✕ Descartar');no.onclick=()=>{asking=p.id;draft.why='';draft.f='by';render()};a.appendChild(no);
+ }else{
+  const re=el('button',null,'↺ Volver a la lista');re.onclick=()=>setStatus(p.id,'pending');a.appendChild(re);
+ }
+ const H=HIST[p.id];
+ if(H){const mb=el('button',null,openSet.has(p.id)?'Ver menos ▴':'Ver más ▾');mb.onclick=()=>{if(openSet.has(p.id))openSet.delete(p.id);else openSet.add(p.id);render();goCard(p.id)};a.appendChild(mb)}
+ if(p.la||p.q){const l=el('a',null,'📍 Ver en Maps');l.href=maps(p);l.target='_blank';l.rel='noopener';a.appendChild(l)}
+ if(RQ[p.id]){
+  const q=encodeURIComponent(RQ[p.id]);
+  const ig=el('a',null,'📸 Instagram');ig.href='https://www.google.com/search?q='+encodeURIComponent('site:instagram.com ')+q;ig.target='_blank';ig.rel='noopener';a.appendChild(ig);
+  const im=el('a',null,'🖼️ Fotos');im.href='https://www.google.com/search?tbm=isch&q='+q;im.target='_blank';im.rel='noopener';a.appendChild(im);
+ }
+ const gl=guests[p.id]||[];
+ const gb=el('button','gbtn','+');gb.title='Añadir invitado';gb.setAttribute('aria-label','Añadir invitado');
+ gb.onclick=()=>{if(gOpen.has(p.id))gOpen.delete(p.id);else gOpen.add(p.id);render();const i=document.getElementById('g-'+p.id);if(i)i.focus()};
+ a.appendChild(gb);
+ c.appendChild(a);
+ if(gl.length||gOpen.has(p.id)){
+  const gx=el('div','guests');
+  if(gl.length){const row=el('div','gchips');gl.forEach((n,k)=>{const ch=el('span','gchip',n);const x=el('button',null,'✕');x.setAttribute('aria-label','Quitar a '+n);x.onclick=()=>delGuest(p.id,k);ch.appendChild(x);row.appendChild(ch)});gx.appendChild(row)}
+  if(gOpen.has(p.id)){const f=el('div','grow');const inp=el('input');inp.id='g-'+p.id;inp.type='text';inp.placeholder='Invitado: nombre (ej.: Mariuxi)';inp.maxLength=40;const ad=el('button',null,'Añadir');ad.onclick=()=>addGuest(p.id,inp.value);inp.onkeydown=e=>{if(e.key==='Enter')addGuest(p.id,inp.value)};f.appendChild(inp);f.appendChild(ad);gx.appendChild(f)}
+  c.appendChild(gx);
+ }
+ if(H&&openSet.has(p.id)){
+  const mo=el('div','more');mo.appendChild(el('h4',null,'Historia'));(HIST2[p.id]||H[0]).split('|').forEach(t=>mo.appendChild(el('p',null,t)));
+  const lk=el('div','lk');
+  const g=el('a',null,'🖼️ Ver imágenes');g.href='https://www.google.com/search?tbm=isch&q='+encodeURIComponent(H[1]);g.target='_blank';g.rel='noopener';lk.appendChild(g);
+  mo.appendChild(lk);c.appendChild(mo);
+ }
+ if(s==='skipped'){const m=meta[p.id];if(m&&m.by)c.appendChild(el('div','by','Descartado por '+m.by+(m.why?' · Motivo: '+m.why:'')))}
+ if(asking===p.id&&s==='pending'){
+  const f=el('div','ask');f.appendChild(el('b',null,'¿Quién lo descarta y por qué?'));
+  const ib=el('input');ib.id='ask-by';ib.type='text';ib.placeholder='Tu nombre (obligatorio)';ib.maxLength=40;ib.value=draft.by;
+  ib.oninput=()=>{draft.by=ib.value};ib.onfocus=()=>{draft.f='by'};
+  const iw=el('input');iw.id='ask-why';iw.type='text';iw.placeholder='Motivo (opcional): cansancio, lluvia, no interesa…';iw.maxLength=100;iw.value=draft.why;
+  iw.oninput=()=>{draft.why=iw.value};iw.onfocus=()=>{draft.f='why'};
+  const r=el('div','row');
+  const cf=el('button','no','Confirmar descarte');
+  cf.onclick=()=>{const by=draft.by.trim();if(!by){toast('Escribe quién lo descarta');return}try{localStorage.setItem('madridName',by)}catch(e){}asking=null;setStatus(p.id,'skipped',by,draft.why.trim())};
+  const cn=el('button',null,'Cancelar');cn.onclick=()=>{asking=null;render()};
+  r.appendChild(cf);r.appendChild(cn);f.appendChild(ib);f.appendChild(iw);f.appendChild(r);c.appendChild(f);
+ }
+ return c;
+}
+
+function render(){
+ const tabs=$('tabs');tabs.textContent='';
+ DAYS.forEach((d,i)=>{const b=el('button','tab',d.label);b.setAttribute('role','tab');b.setAttribute('aria-selected',i===day);b.appendChild(el('small',null,d.sub));b.onclick=()=>{day=i;location.hash=d.k;render()};tabs.appendChild(b)});
+ const w=DAYS[day].wx;$('wx').textContent='';
+ $('wx').appendChild(el('div','t',w.t));const wd=el('div');wd.appendChild(document.createTextNode(w.c));wd.appendChild(el('small',null,w.r+' · previsión del 18 dic'));$('wx').appendChild(wd);
+ drawDress();const list=items(day);drawMap(list);drawIdx(list);
+ const L2=$('list');L2.textContent='';
+ list.forEach((p,i)=>{const tb=trayBox(p);if(tb)L2.appendChild(tb);L2.appendChild(card(p,i))});
+ let all=P.concat(extras),done=0,tot=0;
+ all.forEach(p=>{const s=st(p.id);if(s!=='skipped'){tot++;if(s==='done')done++}});
+ $('ptxt').textContent=done+' de '+tot+' lugares hechos';$('pbar').style.width=(tot?done/tot*100:0)+'%';
+ if(asking){const i=$(draft.f==='why'?'ask-why':'ask-by');if(i&&document.activeElement!==i){i.focus();const n=i.value.length;try{i.setSelectionRange(n,n)}catch(e){}}}
+}
+
+function fromHash(){const k=location.hash.slice(1);const i=DAYS.findIndex(d=>d.k===k);if(i>=0)day=i}
+addEventListener('hashchange',()=>{fromHash();render()});
+
+function addX(fam){
+ const n=$('xname').value.trim();if(!n){toast(fam?'Escribe con quién quedamos (ej.: Comida con Mariuxi)':'Escribe el nombre del lugar');return}
+ const id='x'+Date.now().toString(36);const o={n:n,x:$('xnote').value.trim(),d:day,id:id,extra:1,fam:fam?1:0};
+ extras.push(o);$('xname').value='';$('xnote').value='';render();
+ if(!db){saveLocal();toast('Guardado en este dispositivo (sin conexión compartida)');return}
+ db.doc('extras/'+id).set({n:o.n,x:o.x,d:o.d,fam:o.fam,at:Date.now()}).catch(()=>{saveLocal();toast('No se pudo guardar en la nube. Guardado solo en este dispositivo')});
+}
+$('xadd').onclick=()=>addX(0);
+$('xfam').onclick=()=>addX(1);
+
+function localMode(msg){loadLocal();setSync(false,msg||'Modo local · se guarda en este dispositivo');render()}
+
+function connect(){
+ if(!window.claude||!window.claude.use){localMode();return}
+ const timer=setTimeout(()=>{if(!syncOk)setSync(false,'Sin conexión compartida')},10000);
+ window.claude.use('db').then(d=>{
+  if(!d){clearTimeout(timer);localMode('Sin sesión · se guarda en este dispositivo');return}
+  db=d;
+  db.collection('guests').onSnapshot(s=>{guests={};s.docs.forEach(x=>{const v=x.data();guests[x.id]=Array.isArray(v.list)?v.list.map(String):[]});render()},()=>{});
+  db.collection('places').onSnapshot(s=>{status={};meta={};s.docs.forEach(x=>{const v=x.data();if(v&&v.status){status[x.id]=v.status;meta[x.id]={by:String(v.by||''),why:String(v.why||'')}}});syncOk=true;clearTimeout(timer);setSync(true,'En vivo · todos ven los cambios');render()},()=>setSync(false,'Error de conexión'));
+  db.collection('extras').onSnapshot(s=>{extras=s.docs.map(x=>{const v=x.data();return{id:x.id,n:String(v.n||''),x:String(v.x||''),d:Number(v.d)||0,extra:1,fam:v.fam?1:0,at:v.at||0}}).sort((a,b)=>a.at-b.at);render()},()=>{});
+ }).catch(()=>{clearTimeout(timer);localMode('Sin conexión compartida · se guarda en este dispositivo')});
+}
+$('sidetab').onclick=()=>{closePanels();$('side').classList.add('open')};
+$('idxtab').onclick=()=>{closePanels();$('idx').classList.add('open')};
+$('idxclose').onclick=()=>$('idx').classList.remove('open');
+buildNav();
+$('sideclose').onclick=()=>$('side').classList.remove('open');
+fromHash();render();connect();
+</script>
+</body>
+</html>
