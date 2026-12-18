@@ -116,6 +116,7 @@ header p{margin:6px 0 0;opacity:.92;font-size:.95rem}
 .grow input{flex:1;min-width:0;font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .grow button{font:inherit;background:var(--red);color:#fff;border:0;border-radius:10px;padding:8px 12px;cursor:pointer}
 .tray{margin:-2px 0 10px 16px;padding:8px 12px;border-left:3px dashed var(--gold);background:var(--card);border-radius:0 10px 10px 0;font-size:.82rem;color:var(--mute);line-height:1.4}
+.daysum{margin:14px 0 6px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:.88rem;line-height:1.5}.daysum b{color:var(--ink)}.daysum small{display:block;margin-top:6px;color:var(--mute);font-size:.76rem}
 .tray b{color:var(--ink)}.tray a{color:var(--red);font-weight:600;white-space:nowrap}.tray div+div{margin-top:3px}
 .more{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:.9rem}
 .more h4{margin:0 0 4px;font:600 .8rem system-ui,sans-serif;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
@@ -154,7 +155,7 @@ header p{margin:6px 0 0;opacity:.92;font-size:.95rem}
 <li><b>Mercado de la Plaza Mayor:</b> abierto hasta el 31 de diciembre, de domingo a jueves de 10:00 a 21:00.</li>
 <li><b>Feria de Artesanía de Recoletos:</b> del 1 al 30 de diciembre, de 11:00 a 21:00.</li>
 <li><b>Sorteo de Navidad (22 dic):</b> entrada gratuita al Teatro Real por orden de llegada, puertas desde las 08:00. Es opcional y puede haber mucha cola.</li>
-<li><b>Alojamiento:</b> check-in a las 16:00 del domingo y check-out a las 12:00 del martes. El domingo podéis llegar antes pero no entrar hasta las 16:00.</li>
+<li><b>Alojamiento:</b> C. Encarnación González, 13, Puente de Vallecas, 28053 Madrid. Check-in a las 16:00 del domingo y check-out a las 12:00 del martes. El domingo podéis llegar antes pero no entrar hasta las 16:00.</li>
 <li><b>Viaje de ida y vuelta:</b> unas 6 h 30 desde la Batalha. Paradas cada 2 h y relevo de conductores.</li>
 </ul>
 </div>
@@ -163,15 +164,15 @@ header p{margin:6px 0 0;opacity:.92;font-size:.95rem}
 <h2>🍽️ Restaurantes</h2>
 <ul>
 <li><b>Domingo 20</b><ul>
-<li><b>Desayuno (11:00):</b> por decidir</li>
-<li><b>Almuerzo (14:30):</b> Manos Chiclayanas (cocina peruana)</li>
+<li><b>Desayuno (~08:00):</b> en ruta, con el bebé</li>
+<li><b>Almuerzo (13:00):</b> Manos Chiclayanas (cocina peruana)</li>
 <li><b>Merienda (17:00):</b> churros en el mirador de Gran Vía, El Corte Inglés Callao</li>
 <li><b>Snack (hora por confirmar):</b> Amazonia Açaí (elegid sucursal en Maps)</li>
 <li><b>Cena (21:00):</b> Little Dragon</li>
 </ul></li>
 <li><b>Lunes 21</b><ul>
-<li><b>Desayuno:</b> en casa, con el Chef internacional Christian M.</li>
-<li><b>Almuerzo (14:15):</b> Relleno</li>
+<li><b>Desayuno (10:30):</b> con el tío Pepo, fuera de casa (lugar por decidir)</li>
+<li><b>Almuerzo (15:15):</b> Relleno</li>
 <li><b>Merienda:</b> por decidir</li>
 <li><b>Cena (20:30):</b> Swiss Butter</li>
 </ul></li>
@@ -218,29 +219,30 @@ const DAYS=[
  {k:'dia22',label:'Mar 22',sub:'Palacio y vuelta',date:'2026-12-22',wx:{t:'5° / 12°',c:'Nublado',r:'15 % lluvia · rachas 53 km/h'}}
 ];
 const P=[
- {id:'a0',d:0,t:'11:00',n:'Desayuno al llegar a Madrid',x:'El único desayuno fuera de casa. El check-in es a las 16:00, así que este día se empieza por el centro. Restaurante por decidir.'},
- {id:'a2',d:0,t:'12:15',n:'Mercado de San Miguel',x:'Picoteo ligero de tapas bajo techo, a un paso de la Plaza Mayor. La comida fuerte del día es la del restaurante peruano.',la:40.4154,lo:-3.7089},
- {id:'a3',d:0,t:'13:15',n:'Plaza Mayor y Mercado de Navidad',x:'Más de 100 casetas rojas con figuras de belén, adornos y bromas. Hoy abre de 10:00 a 21:00.',la:40.4155,lo:-3.7074},
- {id:'a9',d:0,t:'14:30',n:'Almuerzo tardío en Manos Chiclayanas (cocina peruana)',x:'Pendiente: confirmar la dirección y el horario del domingo, y reservar mesa para 6.'},
- {id:'a1',d:0,t:'16:00',n:'Check-in en Domo Madrid (a partir de las 16:00)',x:'El alojamiento no abre antes de las 16:00. Hasta entonces, dejad el equipaje en la van o preguntad si pueden guardarlo. Añadiré la dirección cuando me la pases.'},
+ {id:'s0',d:0,t:'04:00 (hora de Portugal)',n:'Salida de la Batalha hacia Madrid',x:'Salida a las 04:00 de Portugal (05:00 en Madrid). El bebé duerme las primeras horas. El viaje son unas 6h30 más la parada: llegada prevista hacia las 12:00 hora de Madrid. España va una hora por delante de Portugal.'},
+ {id:'s1',d:0,t:'~08:00 (hora de Portugal)',n:'Parada en ruta: el bebé come y desayunáis',x:'Cuando el bebé se despierte, parada de unos 30 minutos: toma, cambio y desayuno para todos. Es el desayuno del domingo, así que en Madrid no hace falta otro.'},
+ {id:'a9',d:0,t:'13:00',n:'Almuerzo en Manos Chiclayanas (cocina peruana)',x:'Dirección: C. del Párroco Don Emilio Franco, 4, Puente de Vallecas, 28053 Madrid. Almuerzo largo y sentados tras el viaje. Pendiente: confirmar que abre a las 13:00 el domingo y reservar mesa para 6.',q:'Manos Chiclayanas, Calle del Párroco Don Emilio Franco 4, 28053 Madrid'},
+ {id:'a1',d:0,t:'16:00',n:'Check-in en Domo Homes (a partir de las 16:00)',x:'El alojamiento no abre antes de las 16:00. Tras el almuerzo os sobra algo más de una hora: preguntad al anfitrión si podéis dejar las maletas antes, o descansad en la van mientras el bebé duerme la siesta. Dirección: C. Encarnación González, 13, Puente de Vallecas, 28053 Madrid.',q:'Calle Encarnación González 13, 28053 Madrid'},
  {id:'e1',d:0,t:'17:00',n:'Mirador de Gran Vía y churros (El Corte Inglés Callao)',x:'Subid a la planta 9 de El Corte Inglés de Callao: el mirador sobre la Gran Vía es gratis, y allí está el espacio gastronómico Gourmet Experience, donde podéis tomar los churros con vistas. El sol se pone sobre las 18:00 y las luces se encienden a esa hora, así que es buen momento para verlas desde arriba. Confirmad en el momento si tienen churros ese día y el horario del domingo, porque puede cambiar.',la:40.4202,lo:-3.7055,q:'Gourmet Experience Gran Vía, Plaza del Callao 2, Madrid'},
- {id:'a4',d:0,t:'17:45',n:'Puerta del Sol: el gran árbol y el belén',x:'El árbol mide 37 m. El belén de la Real Casa de Correos está en la misma plaza.',la:40.4169,lo:-3.7035},
- {id:'a6',d:0,t:'18:30',n:'Preciados y Callao con las luces encendidas',x:'Las luces se encienden a las 18:00. Paseo a pie entre Sol y Callao.',la:40.4192,lo:-3.7052},
+ {id:'a4',d:0,t:'17:45',n:'Puerta del Sol: el gran árbol y el belén',x:'Unos 35 minutos en la plaza, sin prisa. 1) Ved el gran árbol de Navidad, de unos 37 m. 2) Buscad el belén de la Real Casa de Correos, el edificio del reloj. 3) Pisad la placa del Kilómetro Cero, delante de ese edificio, que marca el origen de las carreteras radiales de España. 4) Foto con la estatua del Oso y el Madroño, en el lado este de la plaza. Es zona muy concurrida: no soltéis el carrito.',la:40.4169,lo:-3.7035},
+ {id:'a6',d:0,t:'18:30',n:'Preciados y Callao con las luces encendidas',x:'Unos 45 minutos a pie, de Sol hacia Callao. Preciados es una calle peatonal, así que el carrito va bien y no hay coches. Las luces se encienden a las 18:00 y a las 18:30 ya están todas. Id mirando hacia arriba: los adornos cuelgan sobre la calle. Al llegar a la plaza del Callao veréis las grandes pantallas luminosas y el edificio Capitol. Si hace frío, entrad un momento en algún comercio para calentaros.',la:40.4192,lo:-3.7052},
  {id:'a10',d:0,t:'Hora por confirmar',n:'Snack en Amazonia Açaí',x:'Parada aparte para un snack: bowls de açaí, smoothies, tapiocas y pão de queijo. Tiene varias sucursales: el botón de Maps muestra las más cercanas, elegid la que os quede de camino.',q:'Amazonia Açaí, Madrid'},
- {id:'a7',d:0,t:'19:30',n:'Gran Vía y los tres ángeles luminosos',x:'Los copos de nieve de la Gran Vía y los ángeles junto al edificio Metrópolis.',la:40.4187,lo:-3.6977},
+ {id:'a7',d:0,t:'19:30',n:'Gran Vía y los tres ángeles luminosos',x:'Paseo de unos 40 minutos, desde Callao hacia la plaza de España. Recorréis la Gran Vía con sus luces y los copos luminosos, con edificios de teatro y cine a los lados. Las aceras son anchas y llanas, buenas para el carrito. El paseo termina cerca de la plaza de España y de Little Dragon, donde cenáis a las 21:00. Tras la cena, el tramo hasta Domo Homes se hace en metro. Tiempo orientativo.',la:40.4187,lo:-3.6977},
  {id:'a8',d:0,t:'21:00',n:'Cena en Little Dragon (dumplings y fideos)',x:'Cocina de Shanghái en la calle de los Reyes, junto a Plaza de España. Abre el domingo de 19:30 a 23:30. Cierra los lunes. Reservad mesa para 6.',la:40.4254,lo:-3.7105,q:'Little Dragon, Calle de los Reyes 11, Madrid'},
- {id:'b1',d:1,t:'10:00',n:'Parque del Retiro: estanque y Monumento a Alfonso XII',x:'Paseo tranquilo por el parque, con sitio para el carrito.',la:40.4152,lo:-3.6844},
- {id:'b2',d:1,t:'11:30',n:'Palacio de Cristal',x:'Pabellón de cristal junto a su lago. Mejor foto de la mañana.',la:40.4132,lo:-3.6819},
- {id:'b3',d:1,t:'12:30',n:'Puerta de Alcalá y su nacimiento luminoso',x:'Monumento a la salida del Retiro, con un nacimiento de unos 10 m en estas fiestas.',la:40.4200,lo:-3.6888},
- {id:'b4',d:1,t:'13:15',n:'Plaza de Cibeles y CentroCentro',x:'Palacio de Cibeles, el belén del Ayuntamiento y una pista de hielo.',la:40.4190,lo:-3.6931},
- {id:'b9',d:1,t:'14:15',n:'Almuerzo en Relleno (pasta rellena)',x:'Raviolería en el barrio de Salamanca (General Oraá 34). Abre de 12:00 a 16:00. Se llega en metro desde Cibeles. Local pequeño, mejor ir con tiempo o avisar.',la:40.4368,lo:-3.6815,q:'Relleno, Calle General Oraá 34, Madrid'},
- {id:'f2',d:1,t:'Hora por confirmar',n:'Encuentro con tío Pepo (familia de Hadasa)',x:'Pendiente: hora y punto de encuentro.',fam:1},
+ {id:'f4',d:1,t:'10:00',n:'Salida en coche hacia el desayuno con el tío Pepo',x:'Salid de Domo Homes en coche con tiempo para llegar a las 10:30. Pendiente: lugar del desayuno.',fam:1},
+ {id:'f2',d:1,t:'10:30',n:'Desayuno con el tío Pepo (familia de Hadasa)',x:'Desayuno fuera de casa con la familia. Pendiente: nombre y dirección del sitio, y hasta qué hora os quedáis.',fam:1},
+ {id:'f5',d:1,t:'Hora por confirmar (hacia las 12:00)',n:'Volver a Domo Homes y dejar el coche',x:'Después del desayuno, volved a Domo Homes (C. Encarnación González, 13), dejad el coche y seguid el día a pie y en metro.',fam:1,q:'Calle Encarnación González 13, 28053 Madrid'},
+ {id:'b1',d:1,t:'12:45',n:'Parque del Retiro: estanque y Monumento a Alfonso XII',x:'Paseo tranquilo por el parque, con sitio para el carrito.',la:40.4152,lo:-3.6844},
+ {id:'b2',d:1,t:'13:30',n:'Palacio de Cristal',x:'Pabellón de cristal junto a su lago. Mejor foto de la mañana.',la:40.4132,lo:-3.6819},
+ {id:'b3',d:1,t:'14:15',n:'Puerta de Alcalá y su nacimiento luminoso',x:'Monumento a la salida del Retiro, con un nacimiento de unos 10 m en estas fiestas.',la:40.4200,lo:-3.6888},
+ {id:'b4',d:1,t:'14:45',n:'Plaza de Cibeles y CentroCentro',x:'Palacio de Cibeles, el belén del Ayuntamiento y una pista de hielo.',la:40.4190,lo:-3.6931},
+ {id:'b9',d:1,t:'15:15',n:'Almuerzo en Relleno (pasta rellena)',x:'Raviolería en el barrio de Salamanca (General Oraá 34). Abre de 12:00 a 16:00, así que llegad antes de las 15:30. Se llega en metro desde Cibeles. Local pequeño, mejor ir con tiempo o avisar.',la:40.4368,lo:-3.6815,q:'Relleno, Calle General Oraá 34, Madrid'},
  {id:'f3',d:1,t:'Después del encuentro',n:'Con la hija de tío Pepo: otros lugares',x:'Ella os acompaña a otros sitios. Pendiente: decidir cuáles con ella.',fam:1},
- {id:'b5',d:1,t:'15:30',n:'Feria de Artesanía de Recoletos (Colón)',x:'Casetas de artesanía por el paseo, de 11:00 a 21:00.',la:40.4247,lo:-3.6894},
- {id:'b6',d:1,t:'17:30',n:'Templo de Debod al atardecer',x:'Templo egipcio con vistas al atardecer. Se llega en metro desde Colón con transbordo.',la:40.4240,lo:-3.7178},
- {id:'b7',d:1,t:'19:00',n:'Plaza de España: muñeco de nieve gigante',x:'Muñeco de nieve de 12 m, el mercadillo La Navideña y pista de hielo.',la:40.4233,lo:-3.7122},
+ {id:'b5',d:1,t:'16:45',n:'Feria de Artesanía de Recoletos (Colón)',x:'Casetas de artesanía por el paseo, de 11:00 a 21:00.',la:40.4247,lo:-3.6894},
+ {id:'b6',d:1,t:'18:00',n:'Templo de Debod al atardecer',x:'Templo egipcio con vistas al atardecer. Se llega en metro desde Colón con transbordo.',la:40.4240,lo:-3.7178},
+ {id:'b7',d:1,t:'19:15',n:'Plaza de España: muñeco de nieve gigante',x:'Muñeco de nieve de 12 m, el mercadillo La Navideña y pista de hielo.',la:40.4233,lo:-3.7122},
  {id:'b8',d:1,t:'20:30',n:'Cena en Swiss Butter (Chamberí)',x:'Calle Zurbano 95, junto a Nuevos Ministerios. Se llega en metro desde Plaza de España. Ternera, pollo o salmón con su salsa. Reservad mesa para 6.',la:40.4399,lo:-3.6936,q:'Swiss Butter, Calle de Zurbano 95, Madrid'},
- {id:'c0',d:2,t:'08:30',n:'Check-out en Domo Madrid (límite 12:00)',x:'Dejad el alojamiento por la mañana y cargad el equipaje en la van. Así no tenéis que volver antes de salir hacia la Batalha.'},
+ {id:'c0',d:2,t:'08:30',n:'Check-out en Domo Homes (límite 12:00)',x:'Dejad el alojamiento (C. Encarnación González, 13) por la mañana y cargad el equipaje en la van. Así no tenéis que volver antes de salir hacia la Batalha.'},
  {id:'c1',d:2,t:'09:00',n:'Sorteo de Navidad en el Teatro Real (opcional)',x:'Entrada gratuita por orden de llegada, puertas desde las 08:00. Solo si queréis vivir el ambiente.',la:40.4183,lo:-3.7108,opt:1},
  {id:'c2',d:2,t:'10:30',n:'Plaza de Oriente y Palacio Real',x:'Paseo por la plaza con las estatuas de los reyes y vista exterior del Palacio Real.',la:40.4180,lo:-3.7130},
  {id:'c3',d:2,t:'11:30',n:'Catedral de la Almudena y Jardines Sabatini',x:'Terminad el paseo por el entorno del Palacio.',la:40.4156,lo:-3.7140},
@@ -284,6 +286,7 @@ const HIST2={
 const RQ={a9:'Manos Chiclayanas Madrid',a10:'Amazonia Açaí Madrid',a8:'Little Dragón restaurante chino Madrid',b9:'Relleno pasta bar Madrid General Oraá',b8:'Swiss Butter Madrid Zurbano',c4:'La Cochinita Loca Madrid'};
 const TRAY={
  a3:{f:'a2'},
+ a1:{f:'a9',m:'Los dos sitios están en Puente de Vallecas, muy cerca: lo normal es ir a pie. Si preferís metro, abrid la ruta en Google Maps.'},
  a4:{f:'e1',m:'Metro: Callao (L3) → Sol (L3), 1 parada.'},
  a6:{f:'a4'},
  a7:{f:'a6',m:'Metro: Callao (L5) → Gran Vía (L5), 1 parada.'},
@@ -303,15 +306,15 @@ const TRAY={
 function hav(a,b){const r=Math.PI/180,dl=(b.la-a.la)*r,dn=(b.lo-a.lo)*r;const x=Math.sin(dl/2)**2+Math.cos(a.la*r)*Math.cos(b.la*r)*Math.sin(dn/2)**2;return 12742000*Math.asin(Math.sqrt(x))}
 function trayBox(p){
  const t=TRAY[p.id];if(!t)return null;
- const a=P.find(x=>x.id===t.f);if(!a||!a.la||!p.la||a.d!==p.d)return null;
- const d=hav(a,p),min=Math.max(1,Math.round(d*1.25/75));
+ const a=P.find(x=>x.id===t.f);const hasC=a&&a.la&&p.la;if(!a||a.d!==p.d||(!hasC&&!(a.q&&p.q)))return null;
+ const d=hasC?hav(a,p):0,min=Math.max(1,Math.round(d*1.25/75));
  const o=(p.q?encodeURIComponent(p.q):p.la+','+p.lo),s=(a.q?encodeURIComponent(a.q):a.la+','+a.lo);
  const b=el('div','tray');
  const dist=d>=1000?(d/1000).toFixed(1)+' km':Math.round(d/10)*10+' m';
  const h=el('div');h.appendChild(el('b',null,'Trayecto'));h.appendChild(document.createTextNode(' desde '+a.n.split(':')[0].split(' (')[0]));b.appendChild(h);
  const base='https://www.google.com/maps/dir/?api=1&origin='+s+'&destination='+o+'&travelmode=';
  const lk=(txt,mode)=>{const l=el('a',null,txt);l.href=base+mode;l.target='_blank';l.rel='noopener';return l};
- const w=el('div');w.appendChild(el('b',null,'🚶 Caminando: '));w.appendChild(document.createTextNode('~'+min+' min ('+dist+') '));w.appendChild(lk('Ver ruta ↗','walking'));b.appendChild(w);
+ const w=el('div');w.appendChild(el('b',null,'🚶 Caminando: '));w.appendChild(document.createTextNode(hasC?'~'+min+' min ('+dist+') ':'según la ruta de Maps '));w.appendChild(lk('Ver ruta ↗','walking'));b.appendChild(w);
  const m=el('div');m.appendChild(el('b',null,'🚇 Metro: '));m.appendChild(document.createTextNode((t.m||'Está muy cerca; lo normal es ir a pie.')+' '));m.appendChild(lk('Ver ruta ↗','transit'));b.appendChild(m);
  return b;
 }
@@ -365,7 +368,7 @@ people:'<circle cx="16" cy="16" r="6"/><circle cx="34" cy="18" r="5"/><path d="M
 pin:'<path d="M24 44Q10 28 10 18A14 14 0 0 1 38 18Q38 28 24 44Z"/><circle cx="24" cy="18" r="5"/>',
 fountain:'<path d="M24 6V20M18 12Q24 4 30 12M10 24H38Q38 34 24 34Q10 34 10 24ZM24 34V42M14 42H34"/>'
 });
-const TYPE={a0:'cup',a10:'cup',a1:'house',a2:'stall',a3:'stall',a4:'plaza',a5:'cup',e1:'cup',a6:'star',a7:'star',a8:'food',a9:'food',f2:'people',f3:'people',b1:'tree',b2:'glass',b3:'gate',b4:'fountain',b5:'stall',b6:'temple',b7:'plaza',b8:'food',b9:'food',c1:'ticket',c2:'plaza',c3:'church',c4:'food',c5:'van'};
+const TYPE={s0:'van',s1:'van',f4:'van',f5:'van',a0:'cup',a10:'cup',a1:'house',a2:'stall',a3:'stall',a4:'plaza',a5:'cup',e1:'cup',a6:'star',a7:'star',a8:'food',a9:'food',f2:'people',f3:'people',b1:'tree',b2:'glass',b3:'gate',b4:'fountain',b5:'stall',b6:'temple',b7:'plaza',b8:'food',b9:'food',c1:'ticket',c2:'plaza',c3:'church',c4:'food',c5:'van'};
 function icoS(k,s){return '<svg viewBox="0 0 48 48" width="'+s+'" height="'+s+'" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[k]+'</svg>'}
 function ico(k){return '<svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[k]+'</svg>'}
 const DRESS=[
@@ -513,6 +516,25 @@ function card(p,i){
  return c;
 }
 
+const DAYX={0:{n:2,t:'2 viajes entre Vallecas y el centro (ida tras el check-in y vuelta por la noche)'},1:{n:2,t:'2 viajes entre Vallecas y el centro, a pie y en metro tras dejar el coche, y vuelta por la noche'},2:{n:1,t:'1 viaje de Vallecas al centro tras el check-out'}};
+const BRK=new Set(['s0','s1','a9','a1','f4','f2','f5','c0','c5']);
+function daySum(d){
+ let prev=null,walk=0,metro=0,legs=0;
+ P.filter(p=>p.d===d).forEach(p=>{
+  if(BRK.has(p.id)){prev=null;return}
+  if(!p.la)return;
+  if(prev){const m=hav(prev,p)*1.25;if(m<=1500)walk+=m;else{walk+=500;metro+=12+m/1000*2;legs++}}
+  prev=p;
+ });
+ const x=DAYX[d]||{n:0,t:''};
+ metro+=x.n*25;walk+=x.n*500;
+ const box=el('div','daysum');
+ box.appendChild(el('b',null,'Resumen del día (estimado)'));
+ const r1=el('div');r1.appendChild(el('b',null,'🚇 Metro: '));r1.appendChild(document.createTextNode('~'+Math.round(metro/5)*5+' min en total'));box.appendChild(r1);
+ const r2=el('div');r2.appendChild(el('b',null,'🚶 Caminando: '));r2.appendChild(document.createTextNode('~'+(walk/1000).toFixed(1).replace('.',',')+' km'));box.appendChild(r2);
+ box.appendChild(el('small',null,'Orientativo. Distancia en línea recta entre paradas con coordenadas, por 1,25. '+(x.t?'Incluye '+x.t+' (~25 min cada viaje, sin verificar). ':'')+'No cuenta lo que se camina dentro de parques, mercados y plazas, ni el coche. Los tiempos reales dependen de las esperas.'));
+ return box;
+}
 function render(){
  const tabs=$('tabs');tabs.textContent='';
  DAYS.forEach((d,i)=>{const b=el('button','tab',d.label);b.setAttribute('role','tab');b.setAttribute('aria-selected',i===day);b.appendChild(el('small',null,d.sub));b.onclick=()=>{day=i;location.hash=d.k;render()};tabs.appendChild(b)});
@@ -521,6 +543,7 @@ function render(){
  drawDress();const list=items(day);drawMap(list);drawIdx(list);
  const L2=$('list');L2.textContent='';
  list.forEach((p,i)=>{const tb=trayBox(p);if(tb)L2.appendChild(tb);L2.appendChild(card(p,i))});
+ L2.appendChild(daySum(day));
  let all=P.concat(extras),done=0,tot=0;
  all.forEach(p=>{const s=st(p.id);if(s!=='skipped'){tot++;if(s==='done')done++}});
  $('ptxt').textContent=done+' de '+tot+' lugares hechos';$('pbar').style.width=(tot?done/tot*100:0)+'%';
